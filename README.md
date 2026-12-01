@@ -16,13 +16,13 @@ No Claude, abra **Personalizar → Conectores**. Se o ArpoFlow já estiver dispo
 
 ## Google Gemini
 
-Se a sua conta oferecer apps personalizados, abra os [apps conectados do Gemini](https://gemini.google.com/customize/connectors), escolha **Personalizado** e cadastre o servidor MCP abaixo. Autorize a conexão pelo navegador e selecione o ArpoFlow usando `@` no chat.
+O Google disponibiliza apps personalizados do Gemini nos Estados Unidos, em inglês, para maiores de 18 anos com conta pessoal e histórico do Gemini ativado. Em uma conta habilitada, abra os [apps conectados do Gemini](https://gemini.google.com/customize/connectors) no computador e adicione o endereço MCP abaixo em **Custom apps**. Autorize a conexão pelo navegador e selecione o ArpoFlow usando `@` no chat. [Requisitos do Google](https://support.google.com/gemini/answer/17209137).
 
 ```text
 https://arpoflow-api.diogovieiradealni.workers.dev/mcp/gemini/v1
 ```
 
-A disponibilidade depende da conta, do idioma e da região. No modo **Chat**, peça `@ArpoFlow List my ArpoFlow projects`. Se o Gemini responder sem executar a ação, mencione `@ArpoFlow` novamente, indique o projeto e peça a execução da ferramenta. Para uma prévia, indique a versão salva e peça que o Gemini exiba **Abrir prévia** com o endereço exato devolvido pelo ArpoFlow. Confirme a ação se o Gemini solicitar. [Guia de conexão do ArpoFlow](https://app.arpoflow.com.br/integracoes#gemini) · [Disponibilidade no Gemini](https://support.google.com/gemini/answer/17209137).
+No modo **Chat**, peça `@ArpoFlow List my ArpoFlow projects`. Se o Gemini responder sem executar a ação, mencione `@ArpoFlow` novamente, indique o projeto e peça a execução da ferramenta. Para uma prévia, indique a versão salva e peça que o Gemini exiba **Abrir prévia** com o endereço exato devolvido pelo ArpoFlow. Confirme a ação se o Gemini solicitar. [Guia de conexão do ArpoFlow](https://app.arpoflow.com.br/integracoes#gemini).
 
 ## Claude Code
 
@@ -56,7 +56,7 @@ Conclua a autorização quando o Codex solicitar. Se precisar iniciar o login pe
 
 ## Google Antigravity
 
-Baixe o [plugin 1.0.7](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.7/arpoflow-antigravity-1.0.7.zip), extraia e execute no diretório que contém a pasta extraída:
+Baixe o [plugin 1.0.8](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.8/arpoflow-antigravity-1.0.8.zip), extraia e execute no diretório que contém a pasta extraída:
 
 ```sh
 agy plugin install ./arpoflow
