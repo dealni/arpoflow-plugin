@@ -6,9 +6,9 @@ Use o ArpoFlow diretamente em uma conversa no ChatGPT, no Claude ou no Google Ge
 
 ## ChatGPT na web
 
-Se o ArpoFlow já estiver disponível na sua conta, abra uma conversa no ChatGPT, digite `@`, selecione **ArpoFlow** e peça “Liste meus projetos”. Selecione `@ArpoFlow` nos pedidos que precisem consultar ou alterar um projeto.
+Em uma conversa, digite `@`, selecione **ArpoFlow** e peça “Liste meus projetos”.
 
-No ChatGPT na web, a conexão MCP personalizada está disponível em workspaces Business, Enterprise e Edu para quem tem permissão de criação. Abra **Plugins → + → Adicionar servidor MCP personalizado**. Use o nome **ArpoFlow**, informe `https://api.arpoflow.com.br/mcp/openai` e escolha **OAuth**. Selecione **Criar como plugin**, autorize o acesso à sua conta ArpoFlow, revise as ferramentas descobertas e instale o plugin. Em uma conversa, mencione `@ArpoFlow` quando quiser usar uma ferramenta. [Guia da OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+Se precisar cadastrar uma conexão personalizada, abra **Plugins → + → Adicionar servidor MCP personalizado** em um workspace com o recurso habilitado. Informe o nome **ArpoFlow**, a URL `https://api.arpoflow.com.br/mcp/openai` e o método **OAuth**. Selecione **Criar como plugin**, autorize a conta ArpoFlow, revise as ferramentas e instale o plugin. Consulte os planos e as permissões necessários no [guia da OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 
 ## Claude na web
 
@@ -16,7 +16,7 @@ No Claude, abra **Personalizar → Conectores**. Se o ArpoFlow já estiver dispo
 
 ## Google Gemini
 
-O Google disponibiliza apps personalizados do Gemini nos Estados Unidos, em inglês, para maiores de 18 anos com conta pessoal e histórico do Gemini ativado. Em uma conta habilitada, abra os [apps conectados do Gemini](https://gemini.google.com/customize/connectors) no computador e adicione o endereço MCP abaixo em **Custom apps**. Autorize a conexão pelo navegador e selecione o ArpoFlow usando `@` no chat. [Requisitos do Google](https://support.google.com/gemini/answer/17209137).
+Em uma conta com acesso a apps personalizados, abra os [apps conectados do Gemini](https://gemini.google.com/customize/connectors) no computador e adicione o endereço MCP abaixo em **Custom apps**. Autorize a conexão pelo navegador e selecione o ArpoFlow usando `@` no chat. [Requisitos do Google](https://support.google.com/gemini/answer/17209137).
 
 ```text
 https://arpoflow-api.diogovieiradealni.workers.dev/mcp/gemini/v1
@@ -39,7 +39,7 @@ claude plugin marketplace add dealni/arpoflow-plugin
 claude plugin install arpoflow@arpoflow-plugins
 ```
 
-Abra uma nova sessão do Claude Code, digite `/mcp`, selecione ArpoFlow e faça login na página de autorização. Revise as permissões solicitadas e use a conta em que deseja criar ou editar projetos. O catálogo do Claude inclui as ferramentas de autoria e as de gestão habilitadas para a sua conta, como consulta de dados e administração de jobs. O que você pode fazer depende das permissões concedidas.
+Abra uma nova sessão do Claude Code, digite `/mcp`, selecione ArpoFlow e faça login na página de autorização. Revise as permissões solicitadas e use a conta em que deseja criar ou editar projetos.
 
 Para atualizar, execute `claude plugin marketplace update arpoflow-plugins` e `claude plugin update arpoflow@arpoflow-plugins`. Abra uma nova sessão para carregar a atualização.
 
@@ -52,18 +52,11 @@ codex plugin marketplace add dealni/arpoflow-plugin
 codex plugin add arpoflow@arpoflow-plugins
 ```
 
-Conclua a autorização quando o Codex solicitar. Se precisar iniciar o login pelo terminal, execute `codex mcp login arpoflow` e autorize o acesso no navegador. Em uma nova conversa, selecione ArpoFlow e peça para listar seus projetos. A conexão usa o endpoint `https://api.arpoflow.com.br/mcp/openai`.
+Conclua a autorização quando o Codex solicitar. Se precisar iniciar o login pelo terminal, execute `codex mcp login arpoflow` e autorize o acesso no navegador. Em uma nova conversa, selecione ArpoFlow e peça para listar seus projetos.
 
 ## Google Antigravity
 
-Baixe o [plugin 1.0.9](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.9/arpoflow-antigravity-1.0.9.zip), extraia e execute no diretório que contém a pasta extraída:
-
-```sh
-agy plugin install ./arpoflow
-agy plugin list
-```
-
-No Antigravity, abra **Customizations → Installed → ArpoFlow → MCP Servers** e escolha **Authenticate**. No CLI, abra `/plugin`, expanda **ArpoFlow** em **Installed** e escolha **Sign in**. Autorize sua conta ArpoFlow no navegador e peça para listar os seus projetos. [Guia do pacote](plugins/arpoflow-antigravity/README.md).
+Baixe o ZIP da versão 1.0.9 e siga o guia incluído no pacote para instalar e autorizar o acesso no aplicativo ou no CLI. [Baixar o plugin](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.9/arpoflow-antigravity-1.0.9.zip) · [Guia do pacote](plugins/arpoflow-antigravity/README.md#instalação).
 
 ## Outro cliente MCP
 
@@ -107,6 +100,8 @@ Ative o ArpoFlow em outra conversa. Informe o ID do projeto ou o nome exato. Se 
 Os módulos configurados ficam em **Operação**. Os domínios ficam em **Configurações → Domínios**. [Projetos no painel](https://app.arpoflow.com.br/projects)
 
 ## Validação dos pacotes
+
+As distribuições são geradas no repositório da plataforma. Para alterar o guia incluído no ZIP do Antigravity, edite o texto em [antigravity.ts](https://github.com/dealni/arpoflow/blob/main/scripts/plugins/antigravity.ts) ao preparar a distribuição.
 
 O gerador e o [teste de empacotamento](https://github.com/dealni/arpoflow/blob/main/scripts/plugins/package.test.ts) ficam no repositório da plataforma, que requer acesso de colaborador. Na raiz desse repositório, com as dependências instaladas, execute `node --test scripts/plugins/package.test.ts`. A suíte abre os ZIPs gerados localmente e confere os arquivos incluídos em cada distribuição.
 
