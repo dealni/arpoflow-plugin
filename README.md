@@ -56,7 +56,7 @@ Conclua a autorização quando o Codex solicitar. Se precisar iniciar o login pe
 
 ## Google Antigravity
 
-Baixe o [plugin 1.0.8](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.8/arpoflow-antigravity-1.0.8.zip), extraia e execute no diretório que contém a pasta extraída:
+Baixe o [plugin 1.0.9](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.9/arpoflow-antigravity-1.0.9.zip), extraia e execute no diretório que contém a pasta extraída:
 
 ```sh
 agy plugin install ./arpoflow
@@ -75,7 +75,7 @@ Se o navegador pedir login no ArpoFlow, entre com o código recebido por e-mail.
 
 1. Ative o ArpoFlow no cliente e peça “Liste meus projetos do ArpoFlow”. Uma lista vazia confirma a leitura em uma conta sem projetos.
 2. Envie o exemplo abaixo. Se o cliente pedir confirmação, aprove as ações de criar o rascunho, salvar os arquivos e gerar a prévia.
-3. Abra a URL temporária devolvida pelo servidor. Guarde o ID do projeto e a versão para retomar a edição. Quem receber a URL pode abrir a prévia enquanto ela estiver válida.
+3. Abra a URL temporária devolvida pelo servidor. Guarde o ID do projeto e a versão para retomar a edição. Quem receber a URL pode abrir a prévia enquanto ela estiver válida. Para encerrar o acesso antes do vencimento, peça ao assistente para revogar aquele link com `revoke_preview`. Para compartilhar a mesma versão de novo, gere outra prévia.
 
 > Use o ArpoFlow para criar um projeto de teste chamado Agenda de oficinas. Monte uma página com o título Agenda de oficinas e uma oficina de exemplo. Salve tudo em uma versão e gere a prévia dessa versão. Mostre o ID do projeto, a versão, a URL exata retornada pelo ArpoFlow e até quando vale. Mantenha o projeto como rascunho.
 
@@ -105,6 +105,10 @@ Ative o ArpoFlow em outra conversa. Informe o ID do projeto ou o nome exato. Se 
 3. Para voltar a uma versão que já esteve no ar, abra **Histórico → Publicações do site**, escolha a publicação e use **Reverter site para esta publicação**. A reversão troca a versão no endereço público e preserva o rascunho atual e os dados do aplicativo.
 
 Os módulos configurados ficam em **Operação**. Os domínios ficam em **Configurações → Domínios**. [Projetos no painel](https://app.arpoflow.com.br/projects)
+
+## Validação dos pacotes
+
+O gerador e o [teste de empacotamento](https://github.com/dealni/arpoflow/blob/main/scripts/plugins/package.test.ts) ficam no repositório da plataforma, que requer acesso de colaborador. Na raiz desse repositório, com as dependências instaladas, execute `node --test scripts/plugins/package.test.ts`. A suíte abre os ZIPs gerados localmente e confere os arquivos incluídos em cada distribuição.
 
 ## Privacidade e suporte
 
