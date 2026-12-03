@@ -15,7 +15,9 @@ tokens, senha, cartão ou acesso de administrador da infraestrutura no chat.
    limites e recursos realmente habilitados. Uma integração declarada não
    comprova configuração nem disponibilidade.
 2. Encontre o projeto com `list_projects` e leia `get_project_context`,
-   inclusive ao retomar em outra conversa. Quando houver mais de um alvo
+   inclusive ao retomar em outra conversa. Se o catálogo oferecer `fields`,
+   selecione os campos necessários e inclua `currentVersionId` ao editar.
+   Quando houver mais de um alvo
    plausível, obtenha a escolha antes de alterar. Guarde
    `data.project.currentVersionId` para ler arquivos e editar na mesma base.
 3. Use `list_project_files`, `search_project_files` e `read_project_file` para
@@ -78,7 +80,8 @@ verificar o resultado. Quando a publicação exigir revisão, use
 simular sucesso.
 
 Para revisão pelo cliente, indique o **Resumo** do projeto no painel, com o
-rascunho e a publicação ativa. Em **Publicar**, o dono escolhe a versão. Em
+rascunho e a publicação ativa. **Publicar** abre o rascunho atual. Para escolher
+uma versão anterior, abra **Histórico** e clique em **Publicar esta versão** na lista **Versões do rascunho**. Em
 **Histórico → Publicações do site**, pode reverter o endereço público para
 uma publicação anterior preservando o rascunho e os dados do aplicativo.
 

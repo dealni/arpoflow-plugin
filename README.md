@@ -56,7 +56,7 @@ Conclua a autorização quando o Codex solicitar. Se precisar iniciar o login pe
 
 ## Google Antigravity
 
-Baixe o ZIP da versão 1.0.9 e siga o guia incluído no pacote para instalar e autorizar o acesso no aplicativo ou no CLI. [Baixar o plugin](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.9/arpoflow-antigravity-1.0.9.zip) · [Guia do pacote](plugins/arpoflow-antigravity/README.md#instalação).
+Baixe o ZIP da versão 1.0.10 e siga o guia incluído no pacote para instalar e autorizar o acesso no aplicativo ou no CLI. [Baixar o plugin](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.10/arpoflow-antigravity-1.0.10.zip) · [Guia do pacote](plugins/arpoflow-antigravity/README.md#instalação).
 
 ## Outro cliente MCP
 
@@ -74,7 +74,7 @@ Se o navegador pedir login no ArpoFlow, entre com o código recebido por e-mail.
 
 Essa jornada usa `list_projects`, `create_project`, `apply_changes` e `create_preview`. A criação retorna o projeto e, quando disponível, os arquivos iniciais. A edição salva a primeira versão em um lote. Para gerar a prévia, use o `data.versionId` devolvido por `apply_changes` com `data.status` igual a `succeeded`. Quando a ferramenta oferecer `includeManifest`, passe `false` para receber uma resposta compacta. No perfil Google, use o link de `data.message` quando presente. Nos demais casos, use `data.session.url`. Preserve o endereço completo e informe a validade de `data.session.expiresAt`.
 
-ChatGPT e Codex usam o perfil de autoria OpenAI. Gemini e Antigravity usam o perfil de autoria Google. Os dois perfis oferecem ferramentas de conta, projetos, arquivos, verificação, prévia, publicação e exportação. Claude, Claude Code e clientes do recurso `/mcp` usam o catálogo completo, que pode incluir gestão de dados e jobs. Confira as ferramentas carregadas pelo cliente e os escopos da conexão. A prévia exige `projects:read` e `projects:write`. A publicação pelo MCP exige o escopo `deployments:write` e um pedido para publicar o projeto e a versão escolhidos.
+ChatGPT e Codex usam o perfil de autoria OpenAI. Gemini e Antigravity usam o perfil de autoria Google. Os dois perfis permitem consultar a conta, criar e editar arquivos, abrir prévias, verificar versões, publicar, reverter publicações e exportar o ZIP. Para comparar versões visualmente, abra **Histórico** no painel. Para gerenciar registros, visitantes, reservas e automações, abra **Operação**. Claude, Claude Code e clientes conectados a `/mcp` também podem comparar arquivos entre versões, restaurar um rascunho e administrar esses módulos pelo chat. No perfil completo, `list_project_pages` consulta as rotas identificadas na versão atual. Para criar ou alterar uma página, edite os arquivos com `apply_changes`. Confira as ferramentas carregadas pelo cliente e os escopos da conexão. A prévia exige `projects:read` e `projects:write`. A publicação pelo MCP exige o escopo `deployments:write` e um pedido para publicar o projeto e a versão escolhidos.
 
 ## Resolver falhas e retomar
 
@@ -94,7 +94,7 @@ Ative o ArpoFlow em outra conversa. Informe o ID do projeto ou o nome exato. Se 
 ## Revisar e publicar pelo painel
 
 1. Abra o projeto no painel. No **Resumo**, confira o identificador do rascunho, a versão no ar e o estado da compilação e da verificação. Abra **Prévia** para conferir o rascunho.
-2. Em **Publicar**, selecione **Versão para publicar** e revise os resultados da versão escolhida. Confirme a publicação e abra o endereço público registrado no painel.
+2. Abra **Publicar** para revisar o rascunho atual. Para publicar uma versão anterior, abra **Histórico** e clique em **Publicar esta versão** na lista **Versões do rascunho**. Confirme a publicação e abra o endereço público registrado no painel.
 3. Para voltar a uma versão que já esteve no ar, abra **Histórico → Publicações do site**, escolha a publicação e use **Reverter site para esta publicação**. A reversão troca a versão no endereço público e preserva o rascunho atual e os dados do aplicativo.
 
 Os módulos configurados ficam em **Operação**. Os domínios ficam em **Configurações → Domínios**. [Projetos no painel](https://app.arpoflow.com.br/projects)
