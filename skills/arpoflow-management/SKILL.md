@@ -14,12 +14,14 @@ tokens, senha, cartão ou acesso de administrador da infraestrutura no chat.
 1. Consulte `get_account` e `get_platform_capabilities`. Confirme identidade,
    limites e recursos realmente habilitados. Uma integração declarada não
    comprova configuração nem disponibilidade.
-2. Encontre o projeto com `list_projects` e leia `get_project_context`,
-   inclusive ao retomar em outra conversa. Se o catálogo oferecer `fields`,
-   selecione os campos necessários e inclua `currentVersionId` ao editar.
-   Quando houver mais de um alvo
-   plausível, obtenha a escolha antes de alterar. Guarde
-   `data.project.currentVersionId` para ler arquivos e editar na mesma base.
+2. Para um projeto novo, prossiga para a criação. Para retomar por ID, consulte
+   diretamente `get_project_context`. Por nome, use `list_projects` com o nome em `query`,
+   percorra as páginas de resultados e compare os nomes. Abra a correspondência
+   exata única. Peça a escolha diante de homônimos ou de nomes apenas parecidos.
+   Se nenhum projeto corresponder, peça o nome ou ID correto. Consulte o contexto
+   do projeto escolhido. Se o catálogo oferecer `fields`, inclua
+   `currentVersionId` ao editar. Guarde `data.project.currentVersionId`
+   para ler arquivos e editar na mesma base.
 3. Use `list_project_files`, `search_project_files` e `read_project_file` para
    carregar apenas o contexto necessário. Passe o ID em `versionId` e siga a
    paginação indicada em cada resposta.

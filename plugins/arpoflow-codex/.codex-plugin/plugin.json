@@ -23,6 +23,7 @@
     "privacyPolicyURL": "https://app.arpoflow.com.br/privacidade",
     "termsOfServiceURL": "https://app.arpoflow.com.br/termos",
     "defaultPrompt": [
+      "Crie a Agenda de oficinas com uma oficina de exemplo e mostre a prévia do rascunho.",
       "Liste os projetos da minha conta ArpoFlow."
     ],
     "logo": "./assets/icon.png",

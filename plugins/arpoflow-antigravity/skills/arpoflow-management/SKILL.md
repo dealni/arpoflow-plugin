@@ -5,7 +5,7 @@ description: Crie e edite sites e aplicativos TanStack Start na conta ArpoFlow c
 
 # Criar e publicar no ArpoFlow
 
-Consulte `get_account` e `get_platform_capabilities` para verificar a conta e os recursos disponíveis. Para retomar em outra conversa, localize o projeto com `list_projects` e leia `get_project_context`. Se o catálogo oferecer `fields`, selecione os campos de que precisa e inclua `currentVersionId` quando for editar. Confirme o alvo quando houver vários resultados. Leia apenas os arquivos necessários, passando `data.project.currentVersionId` como `versionId`, e siga a paginação.
+Consulte `get_account` e `get_platform_capabilities` para verificar a conta e os recursos disponíveis. Para um projeto novo, prossiga para a criação. Para retomar por ID, consulte diretamente `get_project_context`. Por nome, use `list_projects` com o nome em `query`, percorra as páginas de resultados e compare os nomes. Abra a correspondência exata única. Peça a escolha diante de homônimos ou de nomes apenas parecidos. Se nenhum projeto corresponder, peça o nome ou ID correto. Leia o contexto do projeto escolhido. Se o catálogo oferecer `fields`, selecione os campos de que precisa e inclua `currentVersionId` quando for editar. Leia apenas os arquivos necessários, passando `data.project.currentVersionId` como `versionId`, e siga a paginação.
 
 Quando `create_project` devolver um modelo em `data.starter.files`, personalize-o e inclua todos os arquivos no primeiro lote de `apply_changes`. Use o catálogo do servidor para escolher pacotes. Para TanStack Start, preserve o router em `src/router.tsx` e mantenha as rotas em `src/routes`. Use `createServerFn` para a lógica de servidor específica do app. Preserve a stack dos projetos existentes.
 

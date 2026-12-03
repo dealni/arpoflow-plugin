@@ -6,7 +6,7 @@ O Antigravity usa o perfil de autoria Google. Para comparar versões visualmente
 
 ## Instalação
 
-Extraia o ZIP do plugin. No diretório que contém a pasta `arpoflow` extraída, execute os comandos abaixo.
+Baixe o [ZIP do plugin](https://github.com/dealni/arpoflow-plugin/releases/download/v1.0.11/arpoflow-antigravity-1.0.11.zip) e extraia o arquivo. No diretório que contém a pasta `arpoflow` extraída, execute os comandos abaixo.
 
 ```sh
 agy plugin install ./arpoflow
@@ -17,10 +17,10 @@ No Antigravity, abra **Customizations → Installed → ArpoFlow → MCP Servers
 
 ## Abrir uma prévia
 
-Peça “Liste os meus projetos no ArpoFlow”. Em seguida, envie “Crie um projeto de teste chamado Agenda de oficinas, salve uma página com esse título e mostre o link clicável da prévia exatamente como o ArpoFlow retornou. Informe o ID do projeto, a versão e a validade da prévia. Mantenha o projeto como rascunho.” Aprove as ações solicitadas pelo Antigravity.
+Peça “Crie a Agenda de oficinas com uma oficina de exemplo e mostre a prévia do rascunho.” Aprove as ações solicitadas pelo Antigravity.
 
 Qualquer pessoa com o link pode abrir a prévia enquanto ele estiver válido. Se ele expirar, peça outro link para a versão salva.
 
-Em outra conversa, informe o ID ou o nome do projeto e peça para ler a versão atual antes de editar. Depois, peça a prévia da nova versão salva. Abra o **Resumo** no painel para conferir o rascunho e a versão no ar. **Publicar** abre o rascunho atual. Para escolher uma versão anterior, abra **Histórico** e clique em **Publicar esta versão** na lista **Versões do rascunho**. Se precisar voltar à publicação anterior, use **Histórico → Publicações do site**. [Projetos no painel](https://app.arpoflow.com.br/projects)
+Em outra conversa, peça para retomar pelo nome ou ID. O assistente abre o projeto pelo ID ou busca pelo nome, pede sua escolha se houver ambiguidade e lê a versão atual antes de editar. Depois, peça a prévia da nova versão salva. Abra o **Resumo** no painel para conferir o rascunho e a versão no ar. **Publicar** abre o rascunho atual. Para escolher uma versão anterior, abra **Histórico** e clique em **Publicar esta versão** na lista **Versões do rascunho**. Se precisar voltar à publicação anterior, use **Histórico → Publicações do site**. [Projetos no painel](https://app.arpoflow.com.br/projects)
 
 [Suporte](https://app.arpoflow.com.br/suporte) · [Privacidade](https://app.arpoflow.com.br/privacidade) · [Termos](https://app.arpoflow.com.br/termos)
