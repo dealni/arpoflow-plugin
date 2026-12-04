@@ -6,7 +6,7 @@
     "name": "Diogo Vieira dos Santos"
   },
   "displayName": "ArpoFlow",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "homepage": "https://arpoflow.com.br",
   "repository": "https://github.com/dealni/arpoflow-plugin",
   "privacyPolicyUrl": "https://app.arpoflow.com.br/privacidade"

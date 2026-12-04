@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "arpoflow",
-      "source": "./",
+      "source": "./plugins/arpoflow-claude",
       "description": "Crie, revise e publique projetos na sua conta ArpoFlow."
     }
   ],
