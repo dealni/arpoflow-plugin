@@ -101,9 +101,15 @@ Os módulos configurados ficam em **Operação**. Para gerenciar os domínios, a
 
 ## Validação dos pacotes
 
-As distribuições são geradas no repositório da plataforma. Para alterar o guia incluído no ZIP do Antigravity, edite o texto em [antigravity.ts](https://github.com/dealni/arpoflow/blob/main/scripts/plugins/antigravity.ts) ao preparar a distribuição.
+Na raiz deste repositório público, o comando abaixo verifica o pacote do Antigravity antes da instalação.
 
-O gerador e o [teste de empacotamento](https://github.com/dealni/arpoflow/blob/main/scripts/plugins/package.test.ts) ficam no repositório da plataforma, que requer acesso de colaborador. Na raiz desse repositório, com as dependências instaladas, execute `node --test scripts/plugins/package.test.ts`. A suíte abre os ZIPs gerados localmente e confere os arquivos incluídos em cada distribuição.
+```sh
+agy plugin validate --strict ./plugins/arpoflow-antigravity
+```
+
+Se você baixou o [ZIP do Antigravity](plugins/arpoflow-antigravity/README.md#instalação), execute `agy plugin validate --strict ./arpoflow` no diretório que contém a pasta extraída.
+
+Para colaboradores da plataforma, o gerador do guia fica em `scripts/plugins/antigravity.ts` no repositório privado `arpoflow`. Com as dependências instaladas nesse repositório, execute `node --test scripts/plugins/package.test.ts` para conferir o conteúdo dos ZIPs gerados.
 
 ## Privacidade e suporte
 
