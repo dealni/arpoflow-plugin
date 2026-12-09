@@ -19,8 +19,9 @@ tokens, senha, cartão ou acesso de administrador da infraestrutura no chat.
    percorra as páginas de resultados e compare os nomes. Abra a correspondência
    exata única. Peça a escolha diante de homônimos ou de nomes apenas parecidos.
    Se nenhum projeto corresponder, peça o nome ou ID correto. Consulte o contexto
-   do projeto escolhido. Se o catálogo oferecer `fields`, inclua
-   `currentVersionId` ao editar. Guarde `data.project.currentVersionId`
+   do projeto escolhido. Se o catálogo oferecer `fields`, selecione os campos
+   de que precisa e inclua `currentVersionId` ao editar. Guarde
+   `data.project.currentVersionId`
    para ler arquivos e editar na mesma base.
 3. Use `list_project_files`, `search_project_files` e `read_project_file` para
    carregar apenas o contexto necessário. Passe o ID em `versionId` e siga a
@@ -65,7 +66,8 @@ antes de iniciar outro lote. Confira o estado registrado após falhas de
 comunicação em ferramentas sem garantia de repetição.
 
 Em conflito de versão ou revisão, releia o estado atual, compare as mudanças
-e prepare uma nova edição. Nunca force sobrescrita com base desatualizada.
+e prepare uma nova edição com nova chave para o lote revisado. Nunca force
+sobrescrita com base desatualizada.
 
 ## Conferir e publicar
 
@@ -76,7 +78,8 @@ de `data.session.url`. Copie o endereço completo exatamente como recebido,
 incluindo caminho, parâmetros e token. Informe o ID do projeto, a versão e a
 validade de `data.session`.
 Se o link expirar ou a resposta se perder, confirme a versão e gere outro
-link para ela. Use `run_project_checks` e `get_project_check_report` para
+link para ela. Para encerrar o acesso antes do vencimento, use
+`revoke_preview` com o projeto e o token do link. Use `run_project_checks` e `get_project_check_report` para
 verificar o resultado. Quando a publicação exigir revisão, use
 `review_project_publication`. Informe falhas e capacidades indisponíveis sem
 simular sucesso.
@@ -89,11 +92,12 @@ uma publicação anterior preservando o rascunho e os dados do aplicativo.
 
 Publique com `publish_project` somente quando o pedido autorizar publicação,
 usando a versão concreta revisada. Gerar ou restaurar uma versão não autoriza
-publicá-la. Consulte o deployment retornado para descrever o estado confirmado.
+publicá-la. Após publicar, confirme a versão ativa com
+`list_project_deployments`.
 Ao usar `restore_project_version`, informe o novo rascunho criado.
 
-Use `export_project` para exportar e apresente somente o artefato ou link
-temporário entregue pelo servidor. Não exponha r2Key, tokens ou URL autenticada
+Use `export_project` para exportar e apresente somente o link temporário de
+`data.downloadUrl` com a validade de `data.expiresAt`. Não exponha r2Key, tokens ou URL autenticada
 como se fosse um download público, nem prometa validade além da expiração.
 
 ## Administrar aplicativos e conta

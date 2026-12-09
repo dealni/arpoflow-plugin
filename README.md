@@ -75,7 +75,7 @@ O assistente verifica a conta e os recursos com `get_account` e `get_platform_ca
 - **ChatGPT e Codex**. Abra o link de `data.previewUrl` no navegador. Entre no painel com uma conta ArpoFlow que tenha acesso ao projeto para ver a versão indicada em `data.versionId`. Para baixar um ZIP solicitado, abra o link de `data.downloadUrl` com a mesma conta.
 - **Claude, Claude Code, Google e clientes de `/mcp`**. Quando a ferramenta oferecer `includeManifest`, passe `false` para receber uma resposta compacta. No perfil Google, mostre o link de `data.message` quando presente. Nos demais clientes deste grupo, use `data.session.url`. Preserve o endereço completo e informe a validade de `data.session.expiresAt`. Quem receber o link poderá abrir a prévia até o vencimento. Para encerrar o acesso antes desse prazo, use `revoke_preview`.
 
-ChatGPT e Codex usam o perfil de autoria OpenAI. Gemini e Antigravity usam o perfil de autoria Google. Os dois perfis permitem consultar a conta, criar e editar arquivos, abrir prévias, verificar versões, publicar, reverter publicações e exportar o ZIP. Para comparar versões visualmente, abra **Histórico** no painel. Para gerenciar registros, visitantes, reservas e automações, abra **Operação**. Claude, Claude Code e clientes conectados a `/mcp` também podem comparar arquivos entre versões, restaurar um rascunho e administrar esses módulos pelo chat. No perfil completo, `list_project_pages` consulta as rotas identificadas na versão atual. Para criar ou alterar uma página, edite os arquivos com `apply_changes`. Confira as ferramentas carregadas pelo cliente e os escopos da conexão. No perfil OpenAI, consultar a prévia exige `projects:read`. Nos demais perfis, gerar o link temporário exige `projects:read` e `projects:write`. A publicação pelo MCP exige o escopo `deployments:write` e um pedido para publicar o projeto e a versão escolhidos.
+ChatGPT e Codex usam o perfil de autoria OpenAI. Gemini e Antigravity usam o perfil de autoria Google. Os dois perfis permitem consultar a conta, criar e editar arquivos, abrir prévias, verificar versões, publicar, reverter publicações e exportar o ZIP. Para comparar versões visualmente, abra **Histórico** no painel. Para gerenciar registros, visitantes, reservas e automações, abra **Gerenciar**. Claude, Claude Code e clientes conectados a `/mcp` também podem comparar arquivos entre versões, restaurar um rascunho e administrar esses módulos pelo chat. No perfil completo, `list_project_pages` consulta as rotas identificadas na versão atual. Para criar ou alterar uma página, edite os arquivos com `apply_changes`. Confira as ferramentas carregadas pelo cliente e os escopos da conexão. No perfil OpenAI, consultar a prévia exige `projects:read`. Nos demais perfis, gerar o link temporário exige `projects:read` e `projects:write`. A publicação pelo MCP exige o escopo `deployments:write` e um pedido para publicar o projeto e a versão escolhidos.
 
 ## Resolver falhas e retomar
 
@@ -94,11 +94,11 @@ Ative o ArpoFlow em outra conversa. Informe o nome ou ID do projeto. Com o ID, o
 
 ## Revisar e publicar pelo painel
 
-1. Abra o projeto no painel. No **Resumo**, confira o identificador do rascunho, a versão no ar e o estado da compilação e da verificação. Abra **Prévia** para conferir o rascunho.
+1. Abra o projeto no painel. No **Resumo**, confira a situação do projeto e o endereço no ar. Em **Detalhes técnicos**, confira o identificador do rascunho, a última versão publicada e o estado da compilação. Abra **Prévia** para conferir o rascunho.
 2. Abra **Publicar** para revisar o rascunho atual. Para publicar uma versão anterior, abra **Histórico** e clique em **Publicar esta versão** na lista **Versões do rascunho**. Confirme a publicação e abra o endereço público registrado no painel.
 3. Para voltar a uma versão que já esteve no ar, abra **Histórico → Publicações do site**, escolha a publicação e use **Reverter site para esta publicação**. A reversão troca a versão no endereço público e preserva o rascunho atual e os dados do aplicativo.
 
-Os módulos configurados ficam em **Operação**. Para gerenciar os domínios, abra **Domínios** no menu do projeto. [Projetos no painel](https://app.arpoflow.com.br/projects)
+Os módulos configurados ficam em **Gerenciar**. Para configurar um domínio, abra **Opções do projeto → Configurações → Endereço do site**. [Projetos no painel](https://app.arpoflow.com.br/projects)
 
 ## Validação dos pacotes
 
