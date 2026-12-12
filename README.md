@@ -6,13 +6,15 @@ Use o ArpoFlow diretamente em uma conversa no ChatGPT, no Claude ou no Google Ge
 
 ## ChatGPT na web
 
-Em uma conversa, digite `@`, selecione **ArpoFlow** e envie seu pedido.
+Abra o [ArpoFlow no ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b14a51ae0e08191be076e4f4b4019c0), instale o plugin e autorize o acesso à sua conta ArpoFlow. Se já estiver instalado, selecione **Testar no chat** ou digite `@ArpoFlow` em uma conversa.
 
-Se precisar cadastrar uma conexão personalizada, abra **Plugins → + → Adicionar servidor MCP personalizado** em um workspace com o recurso habilitado. Informe o nome **ArpoFlow**, a URL `https://api.arpoflow.com.br/mcp/openai` e o método **OAuth**. Selecione **Criar como plugin**, autorize a conta ArpoFlow, revise as ferramentas e instale o plugin. Consulte os planos e as permissões necessários no [guia da OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+**Conexão manual (opcional)** — Se o seu espaço de trabalho permitir, abra **Plugins → + → Adicionar servidor MCP personalizado**. Informe o nome **ArpoFlow**, a URL `https://api.arpoflow.com.br/mcp/openai` e o método **OAuth**. Selecione **Criar como plugin**, autorize o acesso, revise as ferramentas e instale o plugin. [Guia da OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 
 ## Claude na web
 
-No Claude, abra **Personalizar → Conectores**. Se o ArpoFlow já estiver disponível, selecione **Conectar**. Para cadastrá-lo, adicione um conector web personalizado com o nome **ArpoFlow** e a URL `https://api.arpoflow.com.br/mcp`. Autorize o acesso no ArpoFlow. Em uma conversa, abra **+ → Conectores**, ative **ArpoFlow** e envie seu pedido. Em contas de equipe, o administrador pode precisar adicionar o conector primeiro. [Guia da Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+Abra o [ArpoFlow no Claude](https://claude.ai/customize/plugins/id/1365e5a2-44d4-4b8d-9b71-17cec81ed5ee%40anthropic-plugin-directory?via=directory), selecione **Adicionar** e autorize o acesso à sua conta ArpoFlow quando solicitado. Em uma conversa, ative **ArpoFlow** em **+ → Conectores** e envie seu pedido.
+
+**Conexão manual (opcional)** — Em **Personalizar → Conectores**, procure **ArpoFlow**. Se ele estiver na lista, selecione **Conectar**. Caso contrário, adicione um conector web personalizado com o nome **ArpoFlow** e a URL `https://api.arpoflow.com.br/mcp`. Autorize o acesso no ArpoFlow. Em contas de equipe, o administrador pode precisar adicionar o conector primeiro. [Guia da Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 ## Google Gemini
 
