@@ -1,6 +1,6 @@
 {
   "name": "arpoflow",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "description": "Crie, edite e publique sites e aplicativos no ArpoFlow. Você também pode retirar sites do ar e excluir projetos com confirmação.",
   "author": {
     "name": "Diogo Vieira dos Santos"
@@ -9,13 +9,5 @@
   "icon": "./.claude-plugin/icon.png",
   "homepage": "https://arpoflow.com.br",
   "repository": "https://github.com/dealni/arpoflow-plugin",
-  "documentationUrl": "https://app.arpoflow.com.br/integracoes#claude",
-  "supportUrl": "https://app.arpoflow.com.br/suporte",
-  "privacyPolicyUrl": "https://app.arpoflow.com.br/privacidade",
-  "termsOfServiceUrl": "https://app.arpoflow.com.br/termos",
-  "keywords": [
-    "sites",
-    "aplicativos",
-    "desenvolvimento web"
-  ]
+  "privacyPolicyUrl": "https://app.arpoflow.com.br/privacidade"
 }
