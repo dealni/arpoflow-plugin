@@ -1,11 +1,7 @@
 # ArpoFlow para Claude
 
-Crie e edite sites e aplicativos na sua conta ArpoFlow pelo Claude. Peça para listar seus projetos, abra um deles pelo nome e descreva a mudança. Você pode gerar uma prévia, conferir os resultados das verificações e pedir a publicação da versão que revisou.
+Crie e edite sites e aplicativos na sua conta ArpoFlow. Para começar, conecte sua conta, confira as permissões e peça “Liste meus projetos no ArpoFlow”. Escolha um projeto pelo nome e descreva a mudança.
 
-Conecte sua conta ArpoFlow quando o Claude solicitar a autorização e confira as permissões. Para experimentar, peça “Liste meus projetos no ArpoFlow”. Para rever a conexão, consulte o [guia de integrações](https://app.arpoflow.com.br/integracoes). Em caso de dúvida, acesse o [suporte do ArpoFlow](https://app.arpoflow.com.br/suporte).
+O Claude pode consultar arquivos, enviar alterações e anexos ao ArpoFlow, gerar prévias temporárias, executar verificações e exportar o projeto. Você pode revogar o acesso a uma prévia antes que o link expire.
 
-No Claude Code, instale pelo catálogo público com o comando abaixo e abra uma nova sessão.
-
-```bash
-claude plugin install arpoflow --marketplace dealni/arpoflow-plugin
-```
+Com sua autorização, o Claude pode publicar a versão revisada, reverter o site para uma publicação anterior ou retirá-lo do ar. Restaurar um rascunho preserva o histórico e mantém a publicação atual. Excluir um projeto exige confirmação explícita e revoga os endereços desse projeto.
