@@ -1,7 +1,7 @@
 {
   "name": "arpoflow",
-  "version": "1.0.11",
-  "description": "Crie sites e administre projetos e aplicativos no ArpoFlow pelo MCP autenticado.",
+  "version": "1.0.12",
+  "description": "Crie, edite e publique sites e aplicativos no ArpoFlow. Você também pode retirar sites do ar e excluir projetos com confirmação.",
   "author": {
     "name": "Diogo Vieira dos Santos"
   },
