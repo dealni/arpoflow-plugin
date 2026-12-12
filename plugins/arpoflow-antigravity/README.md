@@ -2,7 +2,7 @@
 
 Crie e edite sites e aplicativos TanStack Start na sua conta ArpoFlow. Você pode abrir uma prévia por link temporário, verificar o projeto e publicar a versão escolhida.
 
-O Antigravity usa o perfil de autoria Google. Para comparar versões visualmente, abra **Histórico** no painel. Para gerenciar registros, visitantes, reservas e automações, abra **Gerenciar**.
+O Antigravity usa o perfil de autoria Google. Para comparar versões visualmente, abra **Histórico** no painel. Para gerenciar registros, visitantes, reservas e automações, abra **Dados e operação**.
 
 ## Instalação
 
