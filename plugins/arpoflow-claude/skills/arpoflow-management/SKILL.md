@@ -84,7 +84,7 @@ verificar o resultado. Quando a publicação exigir revisão, use
 `review_project_publication`. Informe falhas e capacidades indisponíveis sem
 simular sucesso.
 
-Para revisão pelo cliente, indique o **Resumo** do projeto no painel, com o
+No painel, clique no nome do projeto para abrir o **Resumo** e conferir o
 rascunho e a publicação ativa. **Publicar** abre o rascunho atual. Para escolher
 uma versão anterior, abra **Histórico** e clique em **Publicar esta versão** na lista **Versões do rascunho**. Em
 **Histórico → Publicações do site**, pode reverter o endereço público para
@@ -102,8 +102,9 @@ como se fosse um download público, nem prometa validade além da expiração.
 
 ## Administrar aplicativos e conta
 
-Use ferramentas específicas de dados, pessoas, reservas, jobs, domínios e
-diagnóstico. Preserve o ambiente explícito e as revisões esperadas. Não execute
+A publicação usa o subdomínio do projeto no ArpoFlow. No painel, **Dados**
+reúne registros, visitantes, reservas e automações. Use as ferramentas
+disponíveis para administrar os módulos e consultar diagnósticos. Preserve o ambiente explícito e as revisões esperadas. Não execute
 jobs, cancele reservas ou altere produção só para testar a conexão. Use o fluxo
 OAuth indicado pelo servidor e deixe a confirmação das ações a cargo do usuário.
 

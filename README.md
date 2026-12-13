@@ -5,9 +5,9 @@ Crie e edite sites e aplicativos pelo chat. Conecte sua conta ArpoFlow,
 [publicar](#revisar-e-publicar-pelo-painel). Para continuar um trabalho,
 veja [como retomar a edição](#resolver-falhas-e-retomar).
 
-**Na web** · [ChatGPT](#chatgpt-na-web) · [Claude](#claude-na-web) · [Gemini](#google-gemini)
+**Na web** · [ChatGPT](#chatgpt-na-web) · [Claude](#claude-na-web)
 
-**Plugins e MCP** · [Claude Code](#claude-code) · [Codex](#codex) · [Antigravity](#google-antigravity) · [Outro cliente MCP](#outro-cliente-mcp)
+**Plugins e MCP** · [Claude Code](#claude-code) · [Codex](#codex) · [Outro cliente MCP](#outro-cliente-mcp)
 
 Ao conectar, faça login no navegador com o código recebido por e-mail, se solicitado.
 Confira a conta, o perfil e as permissões antes de autorizar o acesso. Volte ao
@@ -33,22 +33,6 @@ Escolha **Conectar** ou adicione um conector web personalizado com o endereço
 `https://api.arpoflow.com.br/mcp`. Se o Claude perguntar como identificar o
 cliente OAuth, escolha **Registrar automaticamente**. Em equipes, o administrador
 pode precisar adicionar o conector primeiro. [Guia da Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
-
-## Google Gemini
-
-Se a conta permitir [apps personalizados](https://support.google.com/gemini/answer/17209137),
-abra os [apps conectados](https://gemini.google.com/customize/connectors)
-no computador e adicione este endereço em **Custom apps**.
-
-```text
-https://arpoflow-api.diogovieiradealni.workers.dev/mcp/gemini/v1
-```
-
-No modo **Chat**, selecione `@ArpoFlow`. Se o Gemini só descrever a ação,
-mencione o projeto, peça a execução da ferramenta e confirme quando solicitado.
-Para abrir uma versão específica, use **Prévia → Copiar pedido para o Gemini**
-no painel e cole a mensagem no chat. Ela inclui os IDs do projeto e da versão.
-[Guia de conexão](https://app.arpoflow.com.br/integracoes#gemini).
 
 ## Claude Code
 
@@ -79,11 +63,6 @@ codex plugin add arpoflow@arpoflow-plugins
 Autorize a conexão quando o Codex solicitar. Para iniciar o login pelo terminal,
 use `codex mcp login arpoflow`. Selecione ArpoFlow em uma nova conversa.
 
-## Google Antigravity
-
-Baixe o ZIP e siga o [guia de instalação](plugins/arpoflow-antigravity/README.md#instalação)
-para autorizar o acesso no aplicativo ou na CLI.
-
 ## Outro cliente MCP
 
 Use um cliente com suporte a Streamable HTTP e OAuth com registro dinâmico.
@@ -98,7 +77,7 @@ Ative o ArpoFlow, envie o pedido e aprove as ações solicitadas.
 | Cliente | Como abrir a prévia |
 | --- | --- |
 | ChatGPT e Codex | Abra o link no painel com uma conta que tenha acesso ao projeto. O download de ZIP também exige login |
-| Gemini, Antigravity, Claude, Claude Code e clientes de `/mcp` | Abra o link temporário antes do vencimento. Qualquer pessoa com o link pode ver a prévia até ele expirar ou ser revogado com `revoke_preview` |
+| Claude, Claude Code e clientes de `/mcp` | Abra o link temporário antes do vencimento. Qualquer pessoa com o link pode ver a prévia até ele expirar ou ser revogado com `revoke_preview` |
 
 ### Versões e permissões
 
@@ -109,13 +88,12 @@ Só use `data.versionId` em `create_preview` após `data.status` retornar `succe
 | Perfil | Permissões para prévia | Resposta |
 | --- | --- | --- |
 | OpenAI (ChatGPT e Codex) | `projects:read` | `data.previewUrl` e `data.versionId`. Para exportação, use `data.downloadUrl` |
-| Google (Gemini e Antigravity) | `projects:read` e `projects:write` | Mostre o link de **Abrir prévia** em `data.message` quando disponível. Caso contrário, use `data.session.url` |
 | Completo (Claude, Claude Code e clientes de `/mcp`) | `projects:read` e `projects:write` | `data.session.url` |
 
 Para links temporários, use `includeManifest: false` quando disponível,
 preserve a URL completa e informe a validade de `data.session.expiresAt`.
 
-Os três perfis permitem editar arquivos, verificar versões, publicar, reverter
+Os dois perfis permitem editar arquivos, verificar versões, publicar, reverter
 e exportar ZIP, conforme as ferramentas e permissões da conexão. O perfil
 completo também permite comparar arquivos, restaurar rascunhos e administrar
 dados pelo chat. Nele, `list_project_pages` consulta rotas e `apply_changes`
@@ -141,30 +119,19 @@ Se houver homônimos, escolha o correto antes da edição.
 
 ## Revisar e publicar pelo painel
 
-1. Abra o [projeto](https://app.arpoflow.com.br/projects). Em **Resumo**, confira o endereço no ar. Em **Detalhes técnicos**, veja o ID do rascunho, a última versão publicada e o estado da compilação. Abra **Prévia**.
+1. Abra o [projeto](https://app.arpoflow.com.br/projects). Clique no nome do projeto para abrir o **Resumo** e conferir o endereço no ar. Em **Detalhes técnicos**, veja o ID do rascunho, a última versão publicada e o estado da compilação. Abra **Prévia**.
 2. Use **Publicar** para o rascunho atual. Para outra versão, escolha **Histórico → Versões do rascunho → Publicar esta versão**. Confirme e abra o endereço público.
 3. Para reverter, abra **Histórico → Publicações do site**, escolha a publicação e clique em **Reverter site para esta publicação**. O rascunho e os dados do aplicativo permanecem intactos.
 
-Use **Histórico** para comparar versões, **Dados e operação** para gerenciar
-registros, visitantes, reservas e automações e **Configurações → Endereço do site**
-para configurar um domínio. A publicação pelo MCP exige `deployments:write`
-e um pedido explícito para o projeto e a versão revisada.
+Use **Histórico** para comparar arquivos entre versões e **Dados** para gerenciar
+registros, visitantes, reservas e automações. A publicação usa o endereço
+`<projeto>.arpoflow.com.br`. Pelo MCP, ela exige `deployments:write` e um pedido
+explícito para o projeto e a versão revisada.
 
 ## Validação dos pacotes
 
-Na raiz deste repositório, valide o plugin do Antigravity antes de instalar.
-
-```sh
-agy plugin validate --strict ./plugins/arpoflow-antigravity
-```
-
-Para o ZIP extraído, rode `agy plugin validate --strict ./arpoflow` no
-diretório que contém a pasta `arpoflow`.
-
-No repositório privado `arpoflow`, os arquivos `scripts/plugins/antigravity.ts`
-e `scripts/plugins/claude.ts` geram os guias dos pacotes. Com as dependências
-instaladas, rode `node --test scripts/plugins/package.test.ts` na raiz da
-plataforma para conferir os ZIPs gerados.
+Na raiz do repositório privado `arpoflow`, com as dependências instaladas,
+rode `node --test scripts/plugins/package.test.ts` para conferir os ZIPs gerados.
 
 ## Privacidade e suporte
 
