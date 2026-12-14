@@ -124,7 +124,7 @@ Se houver homônimos, escolha o correto antes da edição.
 3. Para reverter, abra **Histórico → Publicações do site**, escolha a publicação e clique em **Reverter site para esta publicação**. O rascunho e os dados do aplicativo permanecem intactos.
 
 Use **Histórico** para comparar arquivos entre versões e **Dados** para gerenciar
-registros, visitantes, reservas e automações. A publicação usa o endereço
+registros, visitantes, reservas e notificações por e-mail. A publicação usa o endereço
 `<projeto>.arpoflow.com.br`. Pelo MCP, ela exige `deployments:write` e um pedido
 explícito para o projeto e a versão revisada.
 
