@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "arpoflow": {
-      "url": "https://api.arpoflow.com.br/mcp/openai"
+      "url": "https://api.arpoflow.com/mcp/openai"
     }
   }
 }

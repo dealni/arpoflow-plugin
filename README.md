@@ -13,6 +13,16 @@ Ao conectar, faça login no navegador com o código recebido por e-mail, se soli
 Confira a conta, o perfil e as permissões antes de autorizar o acesso. Volte ao
 assistente sem enviar senhas, códigos ou tokens pelo chat.
 
+A versão do catálogo do ChatGPT e os plugins antigos ainda podem iniciar
+a conexão em `api.arpoflow.com.br` e `app.arpoflow.com.br`. O login e a
+confirmação das permissões acontecem em `arpoflow.com`. Para uma conexão
+manual nova, use o endereço em `api.arpoflow.com` indicado abaixo para seu
+cliente. Se trocar o endereço do servidor, autorize a conexão com a mesma conta.
+
+Links de prévia e ZIP do painel em conversas antigas encaminham para o novo
+painel. Entre na conta que tem acesso ao projeto. Se um link temporário
+expirou, peça uma nova prévia ou exportação da mesma versão.
+
 ## ChatGPT na web
 
 Instale o [ArpoFlow no ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b14a51ae0e08191be076e4f4b4019c0).
@@ -20,7 +30,7 @@ Selecione **Testar no chat** ou digite `@ArpoFlow` em uma conversa.
 
 Para conectar manualmente, se o espaço de trabalho permitir, abra
 **Plugins → + → Adicionar servidor MCP personalizado**. Informe **ArpoFlow**,
-`https://api.arpoflow.com.br/mcp/openai` e **OAuth**. Escolha **Criar como plugin**,
+`https://api.arpoflow.com/mcp/openai` e **OAuth**. Escolha **Criar como plugin**,
 autorize, revise as ferramentas e instale. [Guia da OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 
 ## Claude na web
@@ -30,7 +40,7 @@ escolha **Adicionar** e ative **ArpoFlow** em **+ → Conectores** na conversa.
 
 Para conectar manualmente, procure **ArpoFlow** em **Personalizar → Conectores**.
 Escolha **Conectar** ou adicione um conector web personalizado com o endereço
-`https://api.arpoflow.com.br/mcp`. Se o Claude perguntar como identificar o
+`https://api.arpoflow.com/mcp`. Se o Claude perguntar como identificar o
 cliente OAuth, escolha **Registrar automaticamente**. Em equipes, o administrador
 pode precisar adicionar o conector primeiro. [Guia da Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
@@ -66,7 +76,7 @@ use `codex mcp login arpoflow`. Selecione ArpoFlow em uma nova conversa.
 ## Outro cliente MCP
 
 Use um cliente com suporte a Streamable HTTP e OAuth com registro dinâmico.
-Adicione `https://api.arpoflow.com.br/mcp` como servidor ArpoFlow.
+Adicione `https://api.arpoflow.com/mcp` como servidor ArpoFlow.
 
 ## Abrir a primeira prévia
 
@@ -125,13 +135,13 @@ Se houver homônimos, escolha o correto antes da edição.
 
 ## Revisar e publicar pelo painel
 
-1. Abra o [projeto](https://app.arpoflow.com.br/projects). Clique no nome do projeto para abrir o **Resumo** e conferir o endereço no ar. Em **Detalhes técnicos**, veja o ID do rascunho, a última versão publicada e o estado da compilação. Abra **Prévia**.
+1. Abra o [projeto](https://arpoflow.com/projects). Clique no nome do projeto para abrir o **Resumo** e conferir o endereço no ar. Em **Detalhes técnicos**, veja o ID do rascunho, a última versão publicada e o estado da compilação. Abra **Prévia**.
 2. Use **Publicar** para o rascunho atual. Para outra versão, escolha **Histórico → Versões do rascunho → Publicar esta versão**. Confirme e abra o endereço público.
 3. Para reverter, abra **Histórico → Publicações do site**, escolha a publicação e clique em **Reverter site para esta publicação**. O rascunho e os dados do aplicativo permanecem intactos.
 
 Use **Histórico** para comparar arquivos entre versões e **Dados** para gerenciar
 registros, visitantes, reservas e notificações por e-mail. A publicação usa o endereço
-`<projeto>.arpoflow.com.br`. Pelo MCP, ela exige `deployments:write` e um pedido
+`<projeto>.arpoflow.app`. Pelo MCP, ela exige `deployments:write` e um pedido
 explícito para o projeto e a versão revisada.
 
 ## Validação dos pacotes
@@ -143,8 +153,8 @@ rode `node --test scripts/plugins/package.test.ts` para conferir os ZIPs gerados
 
 O assistente envia ao ArpoFlow as operações e os dados necessários ao pedido
 e recebe os resultados. Revise ou revogue o acesso em
-[Conexões autorizadas](https://app.arpoflow.com.br/oauth/connections).
-Consulte a [Política de Privacidade](https://app.arpoflow.com.br/privacidade)
-e os [Termos de Uso](https://app.arpoflow.com.br/termos).
+[Conexões autorizadas](https://arpoflow.com/oauth/connections).
+Consulte a [Política de Privacidade](https://arpoflow.com/privacidade)
+e os [Termos de Uso](https://arpoflow.com/termos).
 
-Publicado por Diogo Vieira dos Santos. [contato@arpoflow.com.br](mailto:contato@arpoflow.com.br)
+Publicado por Diogo Vieira dos Santos. [contato@arpoflow.com](mailto:contato@arpoflow.com)
