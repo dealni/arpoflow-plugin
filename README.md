@@ -81,9 +81,13 @@ Ative o ArpoFlow, envie o pedido e aprove as ações solicitadas.
 
 ### Versões e permissões
 
-O assistente consulta `get_account` e `get_platform_capabilities`, cria o
-projeto com `create_project` e salva os arquivos em um lote de `apply_changes`.
-Só use `data.versionId` em `create_preview` após `data.status` retornar `succeeded`.
+Quando disponíveis, `get_account` e `get_platform_capabilities` mostram a conta
+e os recursos configurados. Para criar um projeto, a conexão precisa permitir
+escrita e abranger todos os projetos.
+
+`create_project` cria o projeto sem versão. Em `apply_changes`, o estado
+`succeeded` confirma a gravação de `data.versionId`. Se a compilação falhar,
+o rascunho fica salvo. Corrija o erro antes de pedir a prévia.
 
 | Perfil | Permissões para prévia | Resposta |
 | --- | --- | --- |
@@ -104,9 +108,11 @@ edita os arquivos das páginas.
 Em outra conversa, ative o ArpoFlow e informe o ID ou o nome exato do projeto.
 Se houver homônimos, escolha o correto antes da edição.
 
-> Retome a Agenda de oficinas. Leia a versão atual e troque o título para
-> Agenda de oficinas comunitárias. Mantenha o exemplo. Salve como rascunho e
-> mostre os IDs do projeto e da nova versão, o link da prévia e sua validade, se houver.
+> No ArpoFlow, abra “Agenda de oficinas”. Se não houver uma única correspondência
+> exata, peça o ID. Na versão atual, mude só o título da página para “Agenda de
+> oficinas comunitárias”. Salve sobre a versão consultada, gere a prévia da nova
+> versão e mostre o link, a validade se houver e os IDs do projeto e da versão.
+> Não publique.
 
 | Sintoma | Como retomar |
 | --- | --- |
