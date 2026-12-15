@@ -14,11 +14,10 @@ Confira a conta, o perfil e as permissões antes de autorizar o acesso. Volte ao
 assistente sem enviar senhas, códigos ou tokens pelo chat.
 
 Os plugins dos catálogos do ChatGPT e do Claude, inclusive o Claude Code,
-mantêm os endereços de conexão aprovados nos diretórios,
-`api.arpoflow.com.br` e `app.arpoflow.com.br`. O login e a
-confirmação das permissões acontecem em `arpoflow.com`. Para uma conexão
-manual nova, use o endereço em `api.arpoflow.com` indicado abaixo para seu
-cliente. Se trocar o endereço do servidor, autorize a conexão com a mesma conta.
+usam `api.arpoflow.com.br` e `app.arpoflow.com.br`. Mantenha esses endereços.
+Os links das fichas levam ao site em `arpoflow.com`, onde você entra na
+conta e confirma as permissões. O Codex instalado pelo GitHub e as novas
+conexões manuais usam `api.arpoflow.com`.
 
 Links de prévia e ZIP do painel em conversas antigas encaminham para o novo
 painel. Entre na conta que tem acesso ao projeto. Se um link temporário
