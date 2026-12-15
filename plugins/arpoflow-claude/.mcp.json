@@ -2,7 +2,7 @@
   "mcpServers": {
     "arpoflow": {
       "type": "http",
-      "url": "https://api.arpoflow.com/mcp"
+      "url": "https://api.arpoflow.com.br/mcp"
     }
   }
 }
