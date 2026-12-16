@@ -9,19 +9,16 @@ veja [como retomar a edição](#resolver-falhas-e-retomar).
 
 **Plugins e MCP** · [Claude Code](#claude-code) · [Codex](#codex) · [Outro cliente MCP](#outro-cliente-mcp)
 
-Ao conectar, faça login no navegador com o código recebido por e-mail, se solicitado.
+Se começou pelo Mini App do Telegram, confirme o e-mail da conta antes de
+conectar um assistente. Faça login no navegador com o código recebido por e-mail, se solicitado.
 Confira a conta, o perfil e as permissões antes de autorizar o acesso. Volte ao
 assistente sem enviar senhas, códigos ou tokens pelo chat.
 
-Os plugins dos catálogos do ChatGPT e do Claude, inclusive o Claude Code,
-usam `api.arpoflow.com.br` e `app.arpoflow.com.br`. Mantenha esses endereços.
-Os links das fichas levam ao site em `arpoflow.com`, onde você entra na
-conta e confirma as permissões. O Codex instalado pelo GitHub e as novas
-conexões manuais usam `api.arpoflow.com`.
-
-Links de prévia e ZIP do painel em conversas antigas encaminham para o novo
-painel. Entre na conta que tem acesso ao projeto. Se um link temporário
-expirou, peça uma nova prévia ou exportação da mesma versão.
+Mantenha o endereço que acompanha o plugin. As versões dos catálogos da OpenAI
+e do Claude usam serviços em `.com.br`, assim como o Claude Code deste repositório.
+O Codex instalado pelo GitHub e as conexões manuais usam `api.arpoflow.com`.
+Nos dois casos, você confirma o acesso em `arpoflow.com`. Se mudar o domínio
+do servidor ou o perfil de acesso, autorize a nova conexão.
 
 ## ChatGPT na web
 
@@ -72,6 +69,7 @@ codex plugin add arpoflow@arpoflow-plugins
 
 Autorize a conexão quando o Codex solicitar. Para iniciar o login pelo terminal,
 use `codex mcp login arpoflow`. Selecione ArpoFlow em uma nova conversa.
+Se preferir configurar o servidor manualmente, use `https://api.arpoflow.com/mcp/openai`.
 
 ## Outro cliente MCP
 
@@ -80,35 +78,41 @@ Adicione `https://api.arpoflow.com/mcp` como servidor ArpoFlow.
 
 ## Abrir a primeira prévia
 
-Ative o ArpoFlow, envie o pedido e aprove as ações solicitadas.
+Para conferir a conexão sem fazer alterações, peça “Liste meus projetos no
+ArpoFlow”. Para criar um projeto novo, a conexão precisa de permissão de
+escrita e acesso a todos os projetos. Com essas permissões, envie o pedido abaixo.
 
 > Crie a Agenda de oficinas com uma oficina de exemplo e mostre a prévia do rascunho.
 
-| Cliente | Como abrir a prévia |
+| Cliente | Como abrir a prévia ou baixar o ZIP |
 | --- | --- |
-| ChatGPT e Codex | Abra o link no painel com uma conta que tenha acesso ao projeto. O download de ZIP também exige login |
-| Claude, Claude Code e clientes de `/mcp` | Abra o link temporário antes do vencimento. Qualquer pessoa com o link pode ver a prévia até ele expirar ou ser revogado com `revoke_preview` |
+| ChatGPT e Codex | Abra o link no painel com uma conta que tenha acesso ao projeto |
+| Claude, Claude Code e clientes de `/mcp` | Quem receber o link temporário pode abrir a prévia ou baixar o arquivo até o vencimento. Para encerrar uma prévia antes disso, peça ao assistente que revogue o link |
 
 ### Versões e permissões
 
 Quando disponíveis, `get_account` e `get_platform_capabilities` mostram a conta
-e os recursos configurados. Para criar um projeto, a conexão precisa permitir
-escrita e abranger todos os projetos.
+e os recursos configurados.
 
 `create_project` cria o projeto sem versão. Em `apply_changes`, o estado
-`succeeded` confirma a gravação de `data.versionId`. Se a compilação falhar,
-o rascunho fica salvo. Corrija o erro antes de pedir a prévia.
+`succeeded` confirma a gravação de `data.versionId`. Confira a compilação em
+`data.result.version.build` ou consulte `get_project_version`. Se a compilação
+falhar, o rascunho fica salvo. Corrija o erro antes de pedir a prévia.
 
 | Perfil | Permissões para prévia | Resposta |
 | --- | --- | --- |
-| OpenAI (ChatGPT e Codex) | `projects:read` | `data.previewUrl` e `data.versionId`. Para exportação, use `data.downloadUrl` |
-| Completo (Claude, Claude Code e clientes de `/mcp`) | `projects:read` e `projects:write` | `data.session.url` |
+| OpenAI (ChatGPT e Codex) | `projects:read` | `data.previewUrl` e `data.versionId` |
+| Completo (Claude, Claude Code e clientes de `/mcp`) | `projects:read` e `projects:write` | `data.session.url` e `data.session.expiresAt` |
 
-Para links temporários, use `includeManifest: false` quando disponível,
-preserve a URL completa e informe a validade de `data.session.expiresAt`.
+No perfil completo, use `includeManifest: false` em `create_preview` para
+receber só a sessão. Preserve a URL completa e informe a validade.
+`revoke_preview` encerra apenas a sessão indicada.
 
-Os dois perfis permitem editar arquivos, verificar versões, publicar, reverter
-e exportar ZIP, conforme as ferramentas e permissões da conexão. O perfil
+Nos dois perfis, `export_project` exige `projects:read` e `projects:write` e
+retorna `data.downloadUrl`. No perfil completo, informe também `data.expiresAt`.
+
+Os dois perfis permitem editar arquivos, verificar versões, publicar e reverter,
+conforme as ferramentas e permissões da conexão. O perfil
 completo também permite comparar arquivos, restaurar rascunhos e administrar
 dados pelo chat. Nele, `list_project_pages` consulta rotas e `apply_changes`
 edita os arquivos das páginas.
@@ -127,11 +131,11 @@ Se houver homônimos, escolha o correto antes da edição.
 | Sintoma | Como retomar |
 | --- | --- |
 | Login expirado ou conta incorreta | Reconecte pelo navegador e confira a conta e o projeto |
-| Leitura funciona, mas a escrita falha | Confira a ferramenta, o escopo e a aprovação da ação. Atualize a lista de ferramentas se o cliente permitir |
+| Projeto ausente ou escrita bloqueada | Em [Assistentes conectados](https://arpoflow.com/oauth/connections), abra **Editar permissões** e confira os projetos e as ações liberados. Se a ação ficou fora da autorização inicial, conecte o assistente novamente |
 | Criação ou gravação sem resposta | Com `projectId` e `operationId`, consulte `get_operation` no mesmo cliente. Se faltar a chave original ou o status for `response_omitted`, confira o projeto e a versão atual antes de iniciar outro lote |
 | Operação em andamento ou sem recibo | Respeite `data.retryAfter` quando informado. Para repetir a chamada, preserve a `idempotencyKey` e todos os argumentos originais |
 | Conflito de versão ou erro de compilação | Releia a versão atual, compare as alterações ou corrija o erro. Use nova chave para o lote revisado |
-| Link expirado ou ausente | Confirme a versão salva e peça `create_preview` para ela. Aguarde o endereço retornado pelo servidor |
+| Link expirado ou ausente | Confirme a versão salva e peça outra prévia ou exportação da mesma versão |
 
 ## Revisar e publicar pelo painel
 
@@ -146,14 +150,24 @@ explícito para o projeto e a versão revisada.
 
 ## Validação dos pacotes
 
-Na raiz do repositório privado `arpoflow`, com as dependências instaladas,
-rode `node --test scripts/plugins/package.test.ts` para conferir os ZIPs gerados.
+Confira a versão e o servidor de cada distribuição neste repositório.
+
+| Cliente | Catálogo | Versão | Servidor MCP |
+| --- | --- | --- | --- |
+| Codex | [Catálogo do Codex](.agents/plugins/marketplace.json) | [Manifesto](plugins/arpoflow-codex/.codex-plugin/plugin.json) | [Configuração](plugins/arpoflow-codex/.mcp.json) |
+| Claude Code | [Catálogo do Claude](.claude-plugin/marketplace.json) | [Manifesto](plugins/arpoflow-claude/.claude-plugin/plugin.json) | [Configuração](plugins/arpoflow-claude/.mcp.json) |
+
+Na raiz deste repositório, valide o pacote público do Claude com
+`claude plugin validate --profile directory --strict plugins/arpoflow-claude`.
+Na raiz do repositório privado `arpoflow`, execute
+`node --test scripts/plugins/package.test.ts` para conferir os ZIPs gerados
+pela plataforma. Teste o login e a listagem de projetos em cada cliente.
 
 ## Privacidade e suporte
 
 O assistente envia ao ArpoFlow as operações e os dados necessários ao pedido
-e recebe os resultados. Revise ou revogue o acesso em
-[Conexões autorizadas](https://arpoflow.com/oauth/connections).
+e recebe os resultados. Em [Assistentes conectados](https://arpoflow.com/oauth/connections),
+consulte a atividade, edite as permissões ou revogue a conexão.
 Consulte a [Política de Privacidade](https://arpoflow.com/privacidade)
 e os [Termos de Uso](https://arpoflow.com/termos).
 
