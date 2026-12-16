@@ -1,7 +1,7 @@
 {
   "name": "arpoflow",
-  "version": "1.0.20",
-  "description": "Crie, edite e publique sites e aplicativos no ArpoFlow. Você também pode retirar sites do ar e excluir projetos com confirmação.",
+  "version": "1.0.21",
+  "description": "Build and publish web apps. Unpublish or delete projects with confirmation. Crie e publique apps. Você pode retirar sites do ar e excluir projetos com confirmação.",
   "author": {
     "name": "Diogo Vieira dos Santos"
   },

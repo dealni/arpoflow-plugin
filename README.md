@@ -1,9 +1,15 @@
 # ArpoFlow para assistentes de IA
 
+Português (Brasil) · [English](README.en.md)
+
 Crie e edite sites e aplicativos pelo chat. Conecte sua conta ArpoFlow,
 [abra a primeira prévia](#abrir-a-primeira-prévia) e escolha qual versão
 [publicar](#revisar-e-publicar-pelo-painel). Para continuar um trabalho,
 veja [como retomar a edição](#resolver-falhas-e-retomar).
+
+Você pode conversar em português ou inglês e escolher outro idioma para o site.
+Por exemplo, peça “Responda em português e crie a página em inglês”. Ao retomar
+um projeto, indique se também quer traduzir o conteúdo que já existe.
 
 **Na web** · [ChatGPT](#chatgpt-na-web) · [Claude](#claude-na-web)
 
@@ -90,6 +96,8 @@ escrita e acesso a todos os projetos. Com essas permissões, envie o pedido abai
 | Claude, Claude Code e clientes de `/mcp` | Quem receber o link temporário pode abrir a prévia ou baixar o arquivo até o vencimento. Para encerrar uma prévia antes disso, peça ao assistente que revogue o link |
 
 ### Versões e permissões
+
+Para integrar outro cliente, consulte a [referência técnica do MCP em inglês](README.en.md#versions-and-permissions).
 
 Quando disponíveis, `get_account` e `get_platform_capabilities` mostram a conta
 e os recursos configurados.

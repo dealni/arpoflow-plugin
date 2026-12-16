@@ -1,7 +1,7 @@
 {
   "name": "arpoflow",
-  "version": "1.0.20",
-  "description": "Crie sites e administre projetos e aplicativos no ArpoFlow pelo MCP autenticado.",
+  "version": "1.0.21",
+  "description": "Build and manage web apps with ArpoFlow. Crie e gerencie aplicativos web no ArpoFlow.",
   "author": {
     "name": "Diogo Vieira dos Santos"
   },
@@ -11,8 +11,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "ArpoFlow",
-    "shortDescription": "Sites e aplicativos pelo chat",
-    "longDescription": "Crie, revise e publique projetos na sua conta ArpoFlow pelo Codex.",
+    "shortDescription": "Crie sites · Build websites",
+    "longDescription": "Create, review and publish ArpoFlow projects in Codex. Crie, revise e publique projetos do ArpoFlow no Codex.",
     "developerName": "Diogo Vieira dos Santos",
     "category": "Developer Tools",
     "capabilities": [
@@ -24,7 +24,8 @@
     "termsOfServiceURL": "https://arpoflow.com/termos",
     "defaultPrompt": [
       "Crie a Agenda de oficinas com uma oficina de exemplo e mostre a prévia do rascunho.",
-      "Liste os projetos da minha conta ArpoFlow."
+      "Liste os projetos da minha conta ArpoFlow.",
+      "Create a workshop calendar with one sample workshop and preview the draft."
     ],
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png"

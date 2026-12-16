@@ -7,10 +7,10 @@
     {
       "name": "arpoflow",
       "source": "./plugins/arpoflow-claude",
-      "description": "Crie, revise e publique projetos na sua conta ArpoFlow."
+      "description": "Build, review and publish ArpoFlow projects. Crie, revise e publique projetos no ArpoFlow."
     }
   ],
   "metadata": {
-    "description": "Plugins do ArpoFlow para criar, editar e publicar aplicativos pelo Claude Code."
+    "description": "ArpoFlow plugins for Claude Code. Plugins do ArpoFlow para Claude Code."
   }
 }
