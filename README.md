@@ -1,70 +1,76 @@
-# ArpoFlow para assistentes de IA
+# ArpoFlow for AI assistants
 
-Português (Brasil) · [English](README.en.md)
+<a name="arpoflow-para-assistentes-de-ia"></a>English · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Oʻzbekcha](README.uz.md) · [العربية](README.ar.md) · [Español](README.es.md)
 
-Crie e edite sites e aplicativos pelo chat. Conecte sua conta ArpoFlow,
-[abra a primeira prévia](#abrir-a-primeira-prévia) e escolha qual versão
-[publicar](#revisar-e-publicar-pelo-painel). Para continuar um trabalho,
-veja [como retomar a edição](#resolver-falhas-e-retomar).
+Create and edit websites and web apps in chat. Connect your ArpoFlow account,
+[open your first preview](#open-your-first-preview) and choose a version to
+[publish](#review-and-publish-in-the-dashboard). To continue an existing
+project, see [resuming work and troubleshooting](#resume-work-and-troubleshoot).
 
-Você pode conversar em português ou inglês e escolher outro idioma para o site.
-Por exemplo, peça “Responda em português e crie a página em inglês”. Ao retomar
-um projeto, indique se também quer traduzir o conteúdo que já existe.
+In the [dashboard](https://arpoflow.com/painel), open the account menu to
+choose English, Brazilian Portuguese, Russian, Uzbek (Latin), Arabic or Spanish.
+English is the default. You can choose a different language for each conversation
+and website. Try “Reply in English and write the page in Spanish.” When editing
+an existing site, say whether to translate its current content too.
 
-**Na web** · [ChatGPT](#chatgpt-na-web) · [Claude](#claude-na-web)
+**Web** · [ChatGPT](#chatgpt-on-the-web) · [Claude](#claude-on-the-web)
 
-**Plugins e MCP** · [Claude Code](#claude-code) · [Codex](#codex) · [Outro cliente MCP](#outro-cliente-mcp)
+**Plugins and MCP** · [Claude Code](#claude-code) · [Codex](#codex) · [Other MCP clients](#other-mcp-clients)
 
-Se começou pelo Mini App do Telegram, confirme o e-mail da conta antes de
-conectar um assistente. Faça login no navegador com o código recebido por e-mail, se solicitado.
-Confira a conta, o perfil e as permissões antes de autorizar o acesso. Volte ao
-assistente sem enviar senhas, códigos ou tokens pelo chat.
+If you started in the Telegram Mini App, verify your account email before
+connecting an assistant. If prompted, sign in through your browser with the
+code sent to your email. Check the account, profile and permissions before
+authorizing access. Keep passwords, codes and tokens out of the chat.
 
-Mantenha o endereço que acompanha o plugin. As versões dos catálogos da OpenAI
-e do Claude usam serviços em `.com.br`, assim como o Claude Code deste repositório.
-O Codex instalado pelo GitHub e as conexões manuais usam `api.arpoflow.com`.
-Nos dois casos, você confirma o acesso em `arpoflow.com`. Se mudar o domínio
-do servidor ou o perfil de acesso, autorize a nova conexão.
+Keep the address that comes with the plugin. The OpenAI and Claude directories
+and the Claude Code plugin in this repository use services on `.com.br`.
+Codex installed from GitHub and manual connections use `api.arpoflow.com`.
+In both cases, you confirm access at `arpoflow.com`. If you change the
+server domain or access profile, authorize the new connection.
 
-## ChatGPT na web
+<a name="chatgpt-na-web"></a>
 
-Instale o [ArpoFlow no ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b14a51ae0e08191be076e4f4b4019c0).
-Selecione **Testar no chat** ou digite `@ArpoFlow` em uma conversa.
+## ChatGPT on the web
 
-Para conectar manualmente, se o espaço de trabalho permitir, abra
-**Plugins → + → Adicionar servidor MCP personalizado**. Informe **ArpoFlow**,
-`https://api.arpoflow.com/mcp/openai` e **OAuth**. Escolha **Criar como plugin**,
-autorize, revise as ferramentas e instale. [Guia da OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+Install [ArpoFlow in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b14a51ae0e08191be076e4f4b4019c0).
+Select **Try in chat** or type `@ArpoFlow` in a conversation.
 
-## Claude na web
+For a manual connection, if your workspace allows it, open **Plugins → + →
+Add custom MCP server**. Enter **ArpoFlow**, `https://api.arpoflow.com/mcp/openai`
+and **OAuth**. Choose **Create as plugin**, authorize, review the tools and
+install. See the [OpenAI guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 
-Abra o [ArpoFlow no Claude](https://claude.ai/customize/plugins/id/1365e5a2-44d4-4b8d-9b71-17cec81ed5ee%40anthropic-plugin-directory?via=directory),
-escolha **Adicionar** e ative **ArpoFlow** em **+ → Conectores** na conversa.
+<a name="claude-na-web"></a>
 
-Para conectar manualmente, procure **ArpoFlow** em **Personalizar → Conectores**.
-Escolha **Conectar** ou adicione um conector web personalizado com o endereço
-`https://api.arpoflow.com/mcp`. Se o Claude perguntar como identificar o
-cliente OAuth, escolha **Registrar automaticamente**. Em equipes, o administrador
-pode precisar adicionar o conector primeiro. [Guia da Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+## Claude on the web
+
+Open [ArpoFlow in Claude](https://claude.ai/customize/plugins/id/1365e5a2-44d4-4b8d-9b71-17cec81ed5ee%40anthropic-plugin-directory?via=directory),
+select **Add** and enable **ArpoFlow** under **+ → Connectors** in the chat.
+
+For a manual connection, look for **ArpoFlow** under **Customize → Connectors**.
+Select **Connect** or add a custom web connector at
+`https://api.arpoflow.com/mcp`. If Claude asks how to identify the OAuth
+client, choose automatic registration. Your team administrator may need to
+add the connector first. See the [Anthropic guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 ## Claude Code
 
-Na versão 2.1.292 ou posterior, execute no terminal.
+On version 2.1.292 or later, run the following in your terminal.
 
 ```sh
 claude plugin install arpoflow --marketplace dealni/arpoflow-plugin
 ```
 
-Em versões anteriores com suporte a marketplaces, use estes dois comandos.
+On earlier versions with marketplace support, use these two commands.
 
 ```sh
 claude plugin marketplace add dealni/arpoflow-plugin
 claude plugin install arpoflow@arpoflow-plugins
 ```
 
-Em uma nova sessão, digite `/mcp`, escolha ArpoFlow e faça login.
-Para atualizar, execute `claude plugin marketplace update arpoflow-plugins`
-e `claude plugin update arpoflow@arpoflow-plugins`. Abra outra sessão.
+In a new session, type `/mcp`, choose ArpoFlow and sign in.
+To update, run `claude plugin marketplace update arpoflow-plugins` and
+`claude plugin update arpoflow@arpoflow-plugins`. Then start a new session.
 
 ## Codex
 
@@ -73,110 +79,121 @@ codex plugin marketplace add dealni/arpoflow-plugin
 codex plugin add arpoflow@arpoflow-plugins
 ```
 
-Autorize a conexão quando o Codex solicitar. Para iniciar o login pelo terminal,
-use `codex mcp login arpoflow`. Selecione ArpoFlow em uma nova conversa.
-Se preferir configurar o servidor manualmente, use `https://api.arpoflow.com/mcp/openai`.
+Authorize the connection when Codex asks. To start sign-in from the terminal,
+run `codex mcp login arpoflow`. Choose ArpoFlow in a new conversation.
+For manual setup, use `https://api.arpoflow.com/mcp/openai`.
 
-## Outro cliente MCP
+<a name="outro-cliente-mcp"></a>
 
-Use um cliente com suporte a Streamable HTTP e OAuth com registro dinâmico.
-Adicione `https://api.arpoflow.com/mcp` como servidor ArpoFlow.
+## Other MCP clients
 
-## Abrir a primeira prévia
+Use a client that supports Streamable HTTP and OAuth with dynamic client
+registration. Add `https://api.arpoflow.com/mcp` as the ArpoFlow server.
 
-Para conferir a conexão sem fazer alterações, peça “Liste meus projetos no
-ArpoFlow”. Para criar um projeto novo, a conexão precisa de permissão de
-escrita e acesso a todos os projetos. Com essas permissões, envie o pedido abaixo.
+<a name="abrir-a-primeira-prévia"></a>
 
-> Crie a Agenda de oficinas com uma oficina de exemplo e mostre a prévia do rascunho.
+## Open your first preview
 
-| Cliente | Como abrir a prévia ou baixar o ZIP |
+To check the connection without making changes, ask “List my ArpoFlow projects.”
+To create a project, the connection needs write permission and access to all
+projects. Once you have those permissions, try this request.
+
+> Create a project named “Workshop Schedule” with one sample workshop and
+> preview the draft.
+
+| Client | How to preview or download the ZIP |
 | --- | --- |
-| ChatGPT e Codex | Abra o link no painel com uma conta que tenha acesso ao projeto |
-| Claude, Claude Code e clientes de `/mcp` | Quem receber o link temporário pode abrir a prévia ou baixar o arquivo até o vencimento. Para encerrar uma prévia antes disso, peça ao assistente que revogue o link |
+| ChatGPT and Codex | Open the dashboard link with an account that has access to the project |
+| Claude, Claude Code and other `/mcp` clients | Anyone with the temporary link can open the preview or download the file until the link expires. To end preview access sooner, ask your assistant to revoke the link |
 
-### Versões e permissões
+<a name="versões-e-permissões"></a>
 
-Para integrar outro cliente, consulte a [referência técnica do MCP em inglês](README.en.md#versions-and-permissions).
+### Versions and permissions
 
-Quando disponíveis, `get_account` e `get_platform_capabilities` mostram a conta
-e os recursos configurados.
+When available, `get_account` and `get_platform_capabilities` show the account
+and its configured features.
 
-`create_project` cria o projeto sem versão. Em `apply_changes`, o estado
-`succeeded` confirma a gravação de `data.versionId`. Confira a compilação em
-`data.result.version.build` ou consulte `get_project_version`. Se a compilação
-falhar, o rascunho fica salvo. Corrija o erro antes de pedir a prévia.
+`create_project` creates a project without a version. In `apply_changes`, a
+status of `succeeded` confirms that `data.versionId` was saved. Check the build in
+`data.result.version.build` or call `get_project_version`. If the build fails,
+the draft remains saved. Fix the error before requesting a preview.
 
-| Perfil | Permissões para prévia | Resposta |
+| Profile | Preview permissions | Response |
 | --- | --- | --- |
-| OpenAI (ChatGPT e Codex) | `projects:read` | `data.previewUrl` e `data.versionId` |
-| Completo (Claude, Claude Code e clientes de `/mcp`) | `projects:read` e `projects:write` | `data.session.url` e `data.session.expiresAt` |
+| OpenAI (ChatGPT and Codex) | `projects:read` | `data.previewUrl` and `data.versionId` |
+| Full (Claude, Claude Code and other `/mcp` clients) | `projects:read` and `projects:write` | `data.session.url` and `data.session.expiresAt` |
 
-No perfil completo, use `includeManifest: false` em `create_preview` para
-receber só a sessão. Preserve a URL completa e informe a validade.
-`revoke_preview` encerra apenas a sessão indicada.
+On the full profile, call `create_preview` with `includeManifest: false` for the
+session alone. Keep the full URL and share its expiration time. `revoke_preview`
+ends only the specified session.
 
-Nos dois perfis, `export_project` exige `projects:read` e `projects:write` e
-retorna `data.downloadUrl`. No perfil completo, informe também `data.expiresAt`.
+Both profiles require `projects:read` and `projects:write` for `export_project`,
+which returns `data.downloadUrl`. On the full profile, also share `data.expiresAt`.
 
-Os dois perfis permitem editar arquivos, verificar versões, publicar e reverter,
-conforme as ferramentas e permissões da conexão. O perfil
-completo também permite comparar arquivos, restaurar rascunhos e administrar
-dados pelo chat. Nele, `list_project_pages` consulta rotas e `apply_changes`
-edita os arquivos das páginas.
+Both profiles can edit files with `apply_changes`, check versions, publish and
+roll back sites, subject to your permissions. The full profile also lets you
+inspect routes with `list_project_pages`, compare files, restore drafts and
+manage data in chat.
 
-## Resolver falhas e retomar
+<a name="resolver-falhas-e-retomar"></a>
 
-Em outra conversa, ative o ArpoFlow e informe o ID ou o nome exato do projeto.
-Se houver homônimos, escolha o correto antes da edição.
+## Resume work and troubleshoot
 
-> No ArpoFlow, abra “Agenda de oficinas”. Se não houver uma única correspondência
-> exata, peça o ID. Na versão atual, mude só o título da página para “Agenda de
-> oficinas comunitárias”. Salve sobre a versão consultada, gere a prévia da nova
-> versão e mostre o link, a validade se houver e os IDs do projeto e da versão.
-> Não publique.
+Enable ArpoFlow in another conversation and give the project ID or exact name.
+If more than one project has that name, select the right one before editing.
 
-| Sintoma | Como retomar |
+> In ArpoFlow, open “Workshop Schedule”. If there isn't exactly one matching
+> project, ask for the ID. In the current version, change only the page title to
+> “Community Workshop Schedule”. Save the change against the version you read,
+> preview the new version and show the link, its expiration if applicable, and
+> the project and version IDs. Keep the draft unpublished.
+
+| Issue | What to do |
 | --- | --- |
-| Login expirado ou conta incorreta | Reconecte pelo navegador e confira a conta e o projeto |
-| Projeto ausente ou escrita bloqueada | Em [Assistentes conectados](https://arpoflow.com/oauth/connections), abra **Editar permissões** e confira os projetos e as ações liberados. Se a ação ficou fora da autorização inicial, conecte o assistente novamente |
-| Criação ou gravação sem resposta | Com `projectId` e `operationId`, consulte `get_operation` no mesmo cliente. Se faltar a chave original ou o status for `response_omitted`, confira o projeto e a versão atual antes de iniciar outro lote |
-| Operação em andamento ou sem recibo | Respeite `data.retryAfter` quando informado. Para repetir a chamada, preserve a `idempotencyKey` e todos os argumentos originais |
-| Conflito de versão ou erro de compilação | Releia a versão atual, compare as alterações ou corrija o erro. Use nova chave para o lote revisado |
-| Link expirado ou ausente | Confirme a versão salva e peça outra prévia ou exportação da mesma versão |
+| Expired login or wrong account | Reconnect through your browser and check the account and project |
+| Missing project or blocked writes | In [Connected assistants](https://arpoflow.com/oauth/connections), open **Edit permissions** and check the allowed projects and actions. If the action was outside the initial authorization, reconnect the assistant |
+| No response after creating or saving | With `projectId` and `operationId`, call `get_operation` in the same client. If the original key is missing or the status is `response_omitted`, check the project and current version before starting a new batch |
+| Operation still running or missing a receipt | Wait for `data.retryAfter` when provided. On a retry, keep the original `idempotencyKey` and all arguments |
+| Version conflict or build error | Read the latest version, compare changes or fix the error. Use a new key for the revised batch |
+| Missing or expired link | Confirm the saved version and request another preview or export for the same version |
 
-## Revisar e publicar pelo painel
+<a name="revisar-e-publicar-pelo-painel"></a>
 
-1. Abra o [projeto](https://arpoflow.com/projects). Clique no nome do projeto para abrir o **Resumo** e conferir o endereço no ar. Em **Detalhes técnicos**, veja o ID do rascunho, a última versão publicada e o estado da compilação. Abra **Prévia**.
-2. Use **Publicar** para o rascunho atual. Para outra versão, escolha **Histórico → Versões do rascunho → Publicar esta versão**. Confirme e abra o endereço público.
-3. Para reverter, abra **Histórico → Publicações do site**, escolha a publicação e clique em **Reverter site para esta publicação**. O rascunho e os dados do aplicativo permanecem intactos.
+## Review and publish in the dashboard
 
-Use **Histórico** para comparar arquivos entre versões e **Dados** para gerenciar
-registros, visitantes, reservas e notificações por e-mail. A publicação usa o endereço
-`<projeto>.arpoflow.app`. Pelo MCP, ela exige `deployments:write` e um pedido
-explícito para o projeto e a versão revisada.
+1. Open your [projects](https://arpoflow.com/projects). Select a project name to open **Overview** and check its live address. In **Technical details**, check the draft ID, last published version and build status. Open **Preview**.
+2. Choose **Publish** for the current draft. For another version, go to **History → Draft versions → Publish this version**. Confirm your choice and open the public address.
+3. To roll back, open **History → Site deployments**, choose a deployment and select **Roll back to this deployment**. This preserves the draft and app data.
 
-## Validação dos pacotes
+Use **History** to compare files across versions and **Data** to manage
+records, visitors, bookings and email notifications. Sites use
+`<project>.arpoflow.app`. Publishing through MCP requires `deployments:write`
+and an explicit request for the project and reviewed version.
 
-Confira a versão e o servidor de cada distribuição neste repositório.
+<a name="validação-dos-pacotes"></a>
 
-| Cliente | Catálogo | Versão | Servidor MCP |
+## Validate the packages
+
+Check the version and server for each distribution in this repository.
+
+| Client | Marketplace | Version | MCP server |
 | --- | --- | --- | --- |
-| Codex | [Catálogo do Codex](.agents/plugins/marketplace.json) | [Manifesto](plugins/arpoflow-codex/.codex-plugin/plugin.json) | [Configuração](plugins/arpoflow-codex/.mcp.json) |
-| Claude Code | [Catálogo do Claude](.claude-plugin/marketplace.json) | [Manifesto](plugins/arpoflow-claude/.claude-plugin/plugin.json) | [Configuração](plugins/arpoflow-claude/.mcp.json) |
+| Codex | [Codex marketplace](.agents/plugins/marketplace.json) | [Manifest](plugins/arpoflow-codex/.codex-plugin/plugin.json) | [Configuration](plugins/arpoflow-codex/.mcp.json) |
+| Claude Code | [Claude marketplace](.claude-plugin/marketplace.json) | [Manifest](plugins/arpoflow-claude/.claude-plugin/plugin.json) | [Configuration](plugins/arpoflow-claude/.mcp.json) |
 
-Na raiz deste repositório, valide o pacote público do Claude com
+From the root of this repository, validate the public Claude package with
 `claude plugin validate --profile directory --strict plugins/arpoflow-claude`.
-Na raiz do repositório privado `arpoflow`, execute
-`node --test scripts/plugins/package.test.ts` para conferir os ZIPs gerados
-pela plataforma. Teste o login e a listagem de projetos em cada cliente.
+From the root of the private `arpoflow` repository, run
+`node --test scripts/plugins/package.test.ts` to check the generated ZIPs.
+Test sign-in and project listing in each client.
 
-## Privacidade e suporte
+<a name="privacidade-e-suporte"></a>
 
-O assistente envia ao ArpoFlow as operações e os dados necessários ao pedido
-e recebe os resultados. Em [Assistentes conectados](https://arpoflow.com/oauth/connections),
-consulte a atividade, edite as permissões ou revogue a conexão.
-Consulte a [Política de Privacidade](https://arpoflow.com/privacidade)
-e os [Termos de Uso](https://arpoflow.com/termos).
+## Privacy and support
 
-Publicado por Diogo Vieira dos Santos. [contato@arpoflow.com](mailto:contato@arpoflow.com)
+The assistant sends ArpoFlow the operations and data needed for your request
+and receives the results. In [Connected assistants](https://arpoflow.com/oauth/connections),
+review activity, edit permissions or revoke access. See the
+[Privacy Policy](https://arpoflow.com/en/privacy) and [Terms of Use](https://arpoflow.com/en/terms).
+
+Published by Diogo Vieira dos Santos. [contato@arpoflow.com](mailto:contato@arpoflow.com)

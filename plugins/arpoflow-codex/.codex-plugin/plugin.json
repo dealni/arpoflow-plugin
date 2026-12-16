@@ -11,7 +11,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "ArpoFlow",
-    "shortDescription": "Crie sites · Build websites",
+    "shortDescription": "Build websites · Crie sites",
     "longDescription": "Create, review and publish ArpoFlow projects in Codex. Crie, revise e publique projetos do ArpoFlow no Codex.",
     "developerName": "Diogo Vieira dos Santos",
     "category": "Developer Tools",
@@ -20,12 +20,12 @@
       "Write"
     ],
     "websiteURL": "https://arpoflow.com",
-    "privacyPolicyURL": "https://arpoflow.com/privacidade",
-    "termsOfServiceURL": "https://arpoflow.com/termos",
+    "privacyPolicyURL": "https://arpoflow.com/en/privacy",
+    "termsOfServiceURL": "https://arpoflow.com/en/terms",
     "defaultPrompt": [
-      "Crie a Agenda de oficinas com uma oficina de exemplo e mostre a prévia do rascunho.",
-      "Liste os projetos da minha conta ArpoFlow.",
-      "Create a workshop calendar with one sample workshop and preview the draft."
+      "Create a workshop calendar with one sample workshop and preview the draft.",
+      "List my ArpoFlow projects.",
+      "Crie a Agenda de oficinas com uma oficina de exemplo e mostre a prévia do rascunho."
     ],
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png"
